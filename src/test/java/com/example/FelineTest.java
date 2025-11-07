@@ -24,7 +24,8 @@ public class FelineTest {
         return Arrays.asList(new Object[][] {
                 {1, 1},
                 {3, 3},
-                {5, 5}
+                {5, 5},
+                {0, 0}
         });
     }
 
@@ -32,24 +33,56 @@ public class FelineTest {
     public void testEatMeat() throws Exception {
         Feline feline = new Feline();
         List<String> expectedFood = Arrays.asList("Животные", "Птицы", "Рыба");
-        assertEquals(expectedFood, feline.eatMeat());
+        assertEquals("Хищник должен есть мясо", expectedFood, feline.eatMeat());
     }
 
     @Test
     public void testGetFamily() {
         Feline feline = new Feline();
-        assertEquals("Кошачьи", feline.getFamily());
+        assertEquals("Семейство должно быть Кошачьи", "Кошачьи", feline.getFamily());
     }
 
     @Test
     public void testGetKittensWithoutParameters() {
         Feline feline = new Feline();
-        assertEquals(1, feline.getKittens());
+        assertEquals("Должен возвращать 1 котенка по умолчанию", 1, feline.getKittens());
     }
 
     @Test
     public void testGetKittensWithParameters() {
         Feline feline = new Feline();
-        assertEquals(expectedKittens, feline.getKittens(kittensCount));
+        assertEquals("Должен возвращать правильное количество котят",
+                expectedKittens, feline.getKittens(kittensCount));
+    }
+
+    @Test
+    public void testGetFoodForHerbivore() throws Exception {
+        Feline feline = new Feline();
+        List<String> expectedFood = Arrays.asList("Трава", "Различные растения");
+        assertEquals("Травоядное должно есть растения", expectedFood, feline.getFood("Травоядное"));
+    }
+
+    @Test(expected = Exception.class)
+    public void testGetFoodWithUnknownType() throws Exception {
+        Feline feline = new Feline();
+        feline.getFood("Неизвестный");
+    }
+
+    @Test
+    public void testGetFoodWithUnknownAnimalKind() {
+        Feline feline = new Feline();
+        Exception exception = assertThrows(Exception.class, () -> {
+            feline.getFood("Неизвестный");
+        });
+        assertEquals("Неизвестный вид животного, используйте значение Травоядное или Хищник", exception.getMessage());
+    }
+
+    @Test
+    public void testGetFoodWithNull() {
+        Feline feline = new Feline();
+        Exception exception = assertThrows(Exception.class, () -> {
+            feline.getFood(null);
+        });
+        assertTrue(exception.getMessage().contains("Неизвестный вид животного"));
     }
 }

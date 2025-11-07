@@ -19,16 +19,17 @@ public class CatTest {
     @Test
     public void testGetSound() {
         Cat cat = new Cat(feline);
-        assertEquals("Мяу", cat.getSound());
+        assertEquals("Кот должен мяукать", "Мяу", cat.getSound());
     }
 
     @Test
     public void testGetFood() throws Exception {
         Cat cat = new Cat(feline);
         List<String> expectedFood = Arrays.asList("Животные", "Птицы", "Рыба");
+
         when(feline.eatMeat()).thenReturn(expectedFood);
 
-        assertEquals(expectedFood, cat.getFood());
+        assertEquals("Кот должен есть мясо", expectedFood, cat.getFood());
         Mockito.verify(feline, Mockito.times(1)).eatMeat();
     }
 }
